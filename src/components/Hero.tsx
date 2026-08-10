@@ -1,290 +1,223 @@
 import {
   Autocomplete,
   Box,
+  Chip,
+  InputAdornment,
+  Stack,
+  TextField,
+  Typography,
+  alpha,
   darken,
   lighten,
-  Stack,
-  styled,
-  TextField,
-  useTheme
+  styled
 } from '@mui/material';
-import Typography from '@mui/material/Typography';
-import SearchIcon from '@mui/icons-material/Search';
-import Grid from '@mui/material/Grid';
-import { useState } from 'react';
-import { DefinedTool } from '@tools/defineTool';
-import { filterTools, tools } from '@tools/index';
-import { useNavigate } from 'react-router-dom';
 import { Icon } from '@iconify/react';
+import { filterTools, getToolsByCategory, tools } from '@tools/index';
 import { getToolCategoryTitle } from '@utils/string';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FullI18nKey, validNamespaces } from '../i18n';
-import {
-  getBookmarkedToolPaths,
-  isBookmarked,
-  toggleBookmarked
-} from '@utils/bookmark';
-import IconButton from '@mui/material/IconButton';
+import { useNavigate } from 'react-router-dom';
+import { validNamespaces } from '../i18n';
 import { useUserTypeFilter } from '../providers/UserTypeFilterProvider';
 
 const GroupHeader = styled('div')(({ theme }) => ({
   position: 'sticky',
   top: '-8px',
-  padding: '4px 10px',
+  zIndex: 1,
+  padding: '7px 12px',
+  fontWeight: 800,
   color: theme.palette.primary.main,
-  backgroundColor: lighten(theme.palette.primary.light, 0.85),
+  backgroundColor: lighten(theme.palette.primary.light, 0.9),
   ...theme.applyStyles('dark', {
-    backgroundColor: darken(theme.palette.primary.main, 0.8)
+    backgroundColor: darken(theme.palette.primary.main, 0.82)
   })
 }));
 
-const GroupItems = styled('ul')({
-  padding: 0
-});
-
-type ToolInfo = {
-  label: FullI18nKey;
-  url: string;
-};
+const GroupItems = styled('ul')({ padding: 0 });
 
 export default function Hero() {
   const { t } = useTranslation(validNamespaces);
-  const [inputValue, setInputValue] = useState<string>('');
-  const theme = useTheme();
-  const { selectedUserTypes } = useUserTypeFilter();
-  const [filteredTools, setFilteredTools] = useState<DefinedTool[]>(tools);
-  const [bookmarkedToolPaths, setBookmarkedToolPaths] = useState<string[]>(
-    getBookmarkedToolPaths()
-  );
   const navigate = useNavigate();
-
-  const exampleTools: ToolInfo[] = [
-    {
-      label: 'translation:hero.examples.createTransparentImage',
-      url: '/image-generic/create-transparent'
-    },
-    {
-      label: 'translation:hero.examples.prettifyJson',
-      url: '/json/prettify'
-    },
-    {
-      label: 'translation:hero.examples.changeGifSpeed',
-      url: '/gif/change-speed'
-    },
-    {
-      label: 'translation:hero.examples.sortList',
-      url: '/list/sort'
-    },
-    {
-      label: 'translation:hero.examples.compressPng',
-      url: '/png/compress-png'
-    },
-    {
-      label: 'translation:hero.examples.splitText',
-      url: '/string/split'
-    },
-    {
-      label: 'translation:hero.examples.splitPdf',
-      url: '/pdf/split-pdf'
-    },
-    {
-      label: 'translation:hero.examples.trimVideo',
-      url: '/video/trim'
-    },
-    {
-      label: 'translation:hero.examples.calculateNumberSum',
-      url: '/number/sum'
-    }
-  ];
-
-  const handleInputChange = (
-    _event: React.ChangeEvent<{}>,
-    newInputValue: string
-  ) => {
-    setInputValue(newInputValue);
-    setFilteredTools(filterTools(tools, newInputValue, selectedUserTypes, t));
-  };
-
-  const toolsMap = new Map<string, ToolInfo>();
-  for (const tool of filteredTools) {
-    toolsMap.set(tool.path, {
-      label: tool.name,
-      url: '/' + tool.path
-    });
-  }
-
-  const displayedTools =
-    bookmarkedToolPaths.length > 0
-      ? bookmarkedToolPaths.flatMap((path) => {
-          const tool = toolsMap.get(path);
-          if (tool === undefined) {
-            return [];
-          }
-          return [tool];
-        })
-      : exampleTools;
+  const { selectedUserTypes } = useUserTypeFilter();
+  const [inputValue, setInputValue] = useState('');
+  const filteredTools = useMemo(
+    () => filterTools(tools, inputValue, selectedUserTypes, t),
+    [inputValue, selectedUserTypes, t]
+  );
+  const categoryCount = getToolsByCategory([], t).length;
 
   return (
-    <Box width={{ xs: '90%', md: '80%', lg: '60%' }}>
-      <Stack mb={1} direction={'row'} spacing={1} justifyContent={'center'}>
-        <Typography sx={{ textAlign: 'center' }} fontSize={{ xs: 25, md: 30 }}>
-          {t('translation:hero.title')}{' '}
-          <Typography
-            fontSize={{ xs: 25, md: 30 }}
-            display={'inline'}
-            color={'primary'}
-          >
-            {t('translation:hero.brand')}
-          </Typography>
-        </Typography>
-      </Stack>
+    <Box
+      component="section"
+      sx={{
+        position: 'relative',
+        pt: { xs: 6, md: 9 },
+        pb: { xs: 2, md: 3 },
+        textAlign: 'center'
+      }}
+    >
+      <Chip
+        icon={<Icon icon="solar:magic-stick-3-bold-duotone" />}
+        label={t('translation:home.hero.eyebrow')}
+        sx={{
+          mb: 2.5,
+          px: 0.5,
+          fontWeight: 800,
+          borderRadius: 3,
+          color: 'primary.main',
+          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.1)
+        }}
+      />
       <Typography
-        sx={{ textAlign: 'center' }}
-        fontSize={{ xs: 15, md: 20 }}
-        mb={2}
+        component="h1"
+        sx={{
+          maxWidth: 900,
+          mx: 'auto',
+          fontSize: { xs: 38, sm: 52, md: 68 },
+          lineHeight: 1.08,
+          fontWeight: 900,
+          letterSpacing: '-0.055em'
+        }}
       >
-        {t('translation:hero.description')}
+        {t('translation:home.hero.titlePrefix')}
+        <Box
+          component="span"
+          sx={{
+            display: 'inline-block',
+            ml: { xs: 0.8, sm: 1.2 },
+            color: 'transparent',
+            background:
+              'linear-gradient(105deg, #2563EB 12%, #7C3AED 52%, #EC4899 92%)',
+            backgroundClip: 'text',
+            WebkitBackgroundClip: 'text'
+          }}
+        >
+          {t('translation:home.hero.titleHighlight')}
+        </Box>
+      </Typography>
+      <Typography
+        color="text.secondary"
+        sx={{
+          maxWidth: 720,
+          mx: 'auto',
+          mt: 2.2,
+          fontSize: { xs: 15, md: 18 },
+          lineHeight: 1.8
+        }}
+      >
+        {t('translation:home.hero.description')}
       </Typography>
 
-      <Autocomplete
-        sx={{ mb: 2 }}
-        autoHighlight
-        options={filteredTools}
-        noOptionsText={t('translation:hero.search.noResult')}
-        // Disable default MUI filtering since we already apply custom filterTools
-        filterOptions={(options) => options}
-        groupBy={(option) => option.type}
-        renderGroup={(params) => {
-          return (
+      <Box
+        sx={{
+          maxWidth: 760,
+          mx: 'auto',
+          mt: { xs: 3.5, md: 4.5 },
+          p: 0.75,
+          borderRadius: 4,
+          bgcolor: 'background.paper',
+          border: '1px solid',
+          borderColor: (theme) => alpha(theme.palette.divider, 0.75),
+          boxShadow: (theme) =>
+            `0 22px 60px ${alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.12 : 0.13)}`
+        }}
+      >
+        <Autocomplete
+          autoHighlight
+          options={filteredTools}
+          noOptionsText={t('translation:hero.search.noResult')}
+          filterOptions={(options) => options}
+          groupBy={(option) => option.type}
+          inputValue={inputValue}
+          getOptionLabel={(option) => t(option.name)}
+          renderGroup={(params) => (
             <li key={params.key}>
-              <GroupHeader>{getToolCategoryTitle(params.group, t)}</GroupHeader>
+              <GroupHeader>
+                {getToolCategoryTitle(params.group, t)}
+              </GroupHeader>
               <GroupItems>{params.children}</GroupItems>
             </li>
-          );
-        }}
-        inputValue={inputValue}
-        getOptionLabel={(option) => t(option.name)}
-        renderInput={(params) => (
-          <TextField
-            {...params}
-            fullWidth
-            placeholder={t('translation:hero.search.placeholder')}
-            InputProps={{
-              ...params.InputProps,
-              endAdornment: <SearchIcon />,
-              sx: {
-                borderRadius: 4,
-                backgroundColor: 'background.paper'
-              }
-            }}
-            onChange={(event) => handleInputChange(event, event.target.value)}
-          />
-        )}
-        renderOption={(props, option) => (
-          <Box
-            component="li"
-            {...props}
-            onClick={() => navigate('/' + option.path)}
-          >
-            <Stack
-              direction={'row'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
-              width={'100%'}
-            >
-              <Stack direction={'row'} spacing={2} alignItems={'center'}>
-                <Icon fontSize={20} icon={option.icon} />
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              fullWidth
+              placeholder={t('translation:home.hero.searchPlaceholder')}
+              onChange={(event) => setInputValue(event.target.value)}
+              InputProps={{
+                ...params.InputProps,
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Icon icon="solar:magnifer-linear" fontSize={25} />
+                  </InputAdornment>
+                ),
+                sx: {
+                  height: { xs: 56, sm: 64 },
+                  px: 1.2,
+                  fontSize: 17,
+                  borderRadius: 3,
+                  '& fieldset': { border: 0 }
+                }
+              }}
+            />
+          )}
+          renderOption={(props, option) => (
+            <Box component="li" {...props} key={option.path}>
+              <Stack direction="row" spacing={1.5} alignItems="center">
+                <Box
+                  sx={{
+                    width: 38,
+                    height: 38,
+                    display: 'grid',
+                    placeItems: 'center',
+                    borderRadius: 2,
+                    color: 'primary.main',
+                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.1)
+                  }}
+                >
+                  <Icon icon={option.icon} fontSize={22} />
+                </Box>
                 <Box>
-                  <Typography fontWeight={'bold'}>{t(option.name)}</Typography>
-                  <Typography fontSize={12}>
+                  <Typography fontWeight={800}>{t(option.name)}</Typography>
+                  <Typography color="text.secondary" fontSize={12.5}>
                     {t(option.shortDescription)}
                   </Typography>
                 </Box>
               </Stack>
-              <IconButton
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleBookmarked(option.path);
-                  setBookmarkedToolPaths(getBookmarkedToolPaths());
-                }}
-              >
-                <Icon
-                  fontSize={20}
-                  color={
-                    isBookmarked(option.path)
-                      ? theme.palette.primary.main
-                      : theme.palette.grey[500]
-                  }
-                  icon={
-                    isBookmarked(option.path)
-                      ? 'mdi:bookmark'
-                      : 'mdi:bookmark-plus-outline'
-                  }
-                />
-              </IconButton>
-            </Stack>
-          </Box>
-        )}
-        onChange={(event, newValue) => {
-          if (newValue) {
-            navigate('/' + newValue.path);
-          }
-        }}
-      />
-      <Grid container spacing={2} mt={2}>
-        {displayedTools.map((tool) => (
-          <Grid
-            onClick={() =>
-              navigate(tool.url.startsWith('/') ? tool.url : `/${tool.url}`)
-            }
-            item
-            xs={12}
-            md={6}
-            lg={4}
-            key={tool.label}
-          >
-            <Box
-              sx={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                borderWidth: 1,
-                padding: 1,
-                borderRadius: 3,
-                borderColor: theme.palette.mode === 'dark' ? '#363b41' : 'grey',
-                borderStyle: 'solid',
-                backgroundColor: 'background.paper',
-                cursor: 'pointer',
-                '&:hover': {
-                  backgroundColor: 'background.hover'
-                },
-                height: '100%'
-              }}
-            >
-              <Stack direction={'row'} spacing={1} alignItems={'center'}>
-                <Typography textAlign={'center'}>{t(tool.label)}</Typography>
-                {bookmarkedToolPaths.length > 0 && (
-                  <IconButton
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      const path = tool.url.substring(1);
-                      toggleBookmarked(path);
-                      setBookmarkedToolPaths(getBookmarkedToolPaths());
-                    }}
-                    size={'small'}
-                  >
-                    <Icon
-                      icon={'mdi:close'}
-                      color={theme.palette.grey[500]}
-                      fontSize={15}
-                    />
-                  </IconButton>
-                )}
-              </Stack>
             </Box>
-          </Grid>
-        ))}
-      </Grid>
+          )}
+          onChange={(_event, tool) => tool && navigate(`/${tool.path}`)}
+        />
+      </Box>
+
+      <Stack
+        direction="row"
+        justifyContent="center"
+        flexWrap="wrap"
+        gap={1.2}
+        mt={3}
+      >
+        <Chip
+          icon={<Icon icon="solar:widget-5-bold-duotone" />}
+          label={t('translation:home.hero.toolCount', { count: tools.length })}
+          variant="outlined"
+          sx={{ fontWeight: 700 }}
+        />
+        <Chip
+          icon={<Icon icon="solar:folder-with-files-bold-duotone" />}
+          label={t('translation:home.hero.categoryCount', {
+            count: categoryCount
+          })}
+          variant="outlined"
+          sx={{ fontWeight: 700 }}
+        />
+        <Chip
+          icon={<Icon icon="solar:shield-check-bold-duotone" />}
+          label={t('translation:home.hero.localProcessing')}
+          variant="outlined"
+          sx={{ fontWeight: 700 }}
+        />
+      </Stack>
     </Box>
   );
 }

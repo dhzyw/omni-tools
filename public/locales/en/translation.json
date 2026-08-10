@@ -120,6 +120,29 @@
     },
     "title": "Get Things Done Quickly with"
   },
+  "home": {
+    "hero": {
+      "eyebrow": "A growing collection of browser tools",
+      "titlePrefix": "Every useful tool,",
+      "titleHighlight": "one click away",
+      "description": "Discover a rich collection of fast, private utilities for images, PDF, video, audio, text and developer data — all ready in your browser.",
+      "searchPlaceholder": "What would you like to do today?",
+      "toolCount": "{{count}}+ practical tools",
+      "categoryCount": "{{count}} categories",
+      "localProcessing": "Private local processing"
+    },
+    "popular": {
+      "title": "Most visited · Top 8",
+      "description": "Your most-used tools move up automatically as you use them.",
+      "dynamicLabel": "Live ranking",
+      "visitCount": "Used {{count}} times on this device"
+    },
+    "catalog": {
+      "title": "Explore every tool",
+      "description": "The complete collection, organized by category so nothing useful stays hidden.",
+      "openCategory": "Category view"
+    }
+  },
   "inputFooter": {
     "clear": "Clear",
     "copyToClipboard": "Copy to clipboard",
