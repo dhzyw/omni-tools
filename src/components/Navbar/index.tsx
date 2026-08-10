@@ -5,8 +5,6 @@ import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link, useNavigate } from 'react-router-dom';
-import logo from 'assets/logo.png';
-import logoWhite from 'assets/logo-white.png';
 import {
   Drawer,
   List,
@@ -67,7 +65,7 @@ const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const languageSelector = (
-    <FormControl size="small" sx={{ minWidth: 120 }}>
+    <FormControl key="language" size="small" sx={{ minWidth: 120 }}>
       <Select
         value={i18n.language}
         onChange={handleLanguageChange}
@@ -113,38 +111,15 @@ const Navbar: React.FC<NavbarProps> = ({
       }
     />,
     <Icon
-      onClick={() => window.open('https://discord.gg/SDbbn3hT4b', '_blank')}
+      key="github"
+      onClick={() =>
+        window.open('https://github.com/dhzyw/omni-tools', '_blank')
+      }
       style={{ cursor: 'pointer' }}
       fontSize={30}
-      icon={'ic:baseline-discord'}
-    />,
-    <iframe
-      src="https://ghbtns.com/github-btn.html?user=iib0011&repo=omni-tools&type=star&count=true&size=large"
-      frameBorder="0"
-      scrolling="0"
-      width="150"
-      height="30"
-      title="GitHub"
-    ></iframe>,
-    <Button
-      onClick={() => {
-        window.open(
-          'https://drive.google.com/file/d/1-r9-rDYnDJic9dnDywKTAsueehIAVp5F/view?usp=sharing',
-          '_blank'
-        );
-      }}
-      sx={{ borderRadius: '100px' }}
-      variant={'contained'}
-      startIcon={
-        <Icon
-          style={{ cursor: 'pointer' }}
-          fontSize={25}
-          icon={'hugeicons:job-search'}
-        />
-      }
-    >
-      {t('navbar.hireMe')}
-    </Button>
+      icon={'mdi:github'}
+      aria-label="GitHub 源代码"
+    />
   ];
   const drawerList = (
     <List>
@@ -156,8 +131,8 @@ const Navbar: React.FC<NavbarProps> = ({
           <ListItemText primary={navItem.label} />
         </ListItemButton>
       ))}
-      {buttons.map((button) => (
-        <ListItem>{button}</ListItem>
+      {buttons.map((button, index) => (
+        <ListItem key={index}>{button}</ListItem>
       ))}
     </List>
   );
@@ -180,11 +155,21 @@ const Navbar: React.FC<NavbarProps> = ({
         }}
       >
         <Stack direction="row" spacing={1.5} alignItems="center">
-          <Link to="/">
-            <img
-              src={theme.palette.mode === 'light' ? logo : logoWhite}
-              width={isMobile ? '120px' : '200px'}
-            />
+          <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Icon
+                icon="material-symbols:water"
+                fontSize={isMobile ? 34 : 42}
+                color={theme.palette.primary.main}
+              />
+              <Typography
+                component="span"
+                variant={isMobile ? 'h6' : 'h5'}
+                sx={{ fontWeight: 800, whiteSpace: 'nowrap' }}
+              >
+                大海工具箱
+              </Typography>
+            </Stack>
           </Link>
           <Typography
             component="span"
@@ -197,7 +182,7 @@ const Navbar: React.FC<NavbarProps> = ({
           >
             v{__APP_VERSION__} (
             <a
-              href={`https://github.com/iib0011/omni-tools/tree/${__COMMIT_HASH__}`}
+              href={`https://github.com/dhzyw/omni-tools/tree/${__COMMIT_HASH__}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: 'inherit' }}

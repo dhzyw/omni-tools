@@ -15,7 +15,15 @@
     "copyFailed": "Failed to copy: {{error}}",
     "dropFileHere": "Drop your {{type}} here",
     "fileCopied": "File copied",
-    "selectFileDescription": "Click here to select a {{type}} from your device, press Ctrl+V to use a {{type}} from your clipboard, or drag and drop a file from desktop"
+    "inputTitle": "Input {{type}}",
+    "invalidFileType": "Invalid file type. Please use {{types}}",
+    "selectFileDescription": "Click here to select a {{type}} from your device, press Ctrl+V to use a {{type}} from your clipboard, or drag and drop a file from desktop",
+    "types": {
+      "audio": "audio file",
+      "image": "image",
+      "pdf": "PDF",
+      "video": "video"
+    }
   },
   "categories": {
     "audio": {
@@ -229,7 +237,9 @@
     "result": "Result"
   },
   "toolHeader": {
-    "seeExamples": "See Examples"
+    "allTools": "All tools",
+    "seeExamples": "See Examples",
+    "useThisTool": "Use This Tool"
   },
   "toolLayout": {
     "allToolsTitle": "All {{type}}"

@@ -223,5 +223,36 @@
       "title": "列表包装"
     },
     "wrapOptions": "包装选项"
+  },
+  "chunk": {
+    "deleteEmptyItems": "删除空项",
+    "deleteEmptyItemsDescription": "忽略空项，不将其包含在结果中。",
+    "description": "将列表按固定大小依次分组。工具会拆分输入项、按顺序分组，并可补齐不完整的分组，再使用自定义分隔符和包裹符格式化输出。",
+    "emptyItemsAndPadding": "空项与补齐",
+    "groupNumberDescription": "每组包含的项目数",
+    "groupSeparatorDescription": "各组之间使用的分隔符",
+    "groupSizeAndSeparators": "分组大小与输出格式",
+    "inputItemSeparator": "输入项分隔符",
+    "inputTitle": "输入列表",
+    "itemSeparatorDescription": "同一组内各项目之间使用的分隔符",
+    "leftWrapDescription": "添加在每组前面的符号",
+    "padNonFullGroups": "补齐不完整分组",
+    "padNonFullGroupsDescription": "当最后一组项目不足时自动补齐。",
+    "paddingCharDescription": "用于补齐不完整分组的字符或值。",
+    "resultTitle": "分组结果",
+    "rightWrapDescription": "添加在每组后面的符号",
+    "shortDescription": "将列表拆分成固定大小的分组",
+    "splitOperators": {
+      "regex": {
+        "description": "使用正则表达式拆分输入项。",
+        "title": "使用正则表达式拆分"
+      },
+      "symbol": {
+        "description": "使用单个字符拆分输入项。",
+        "title": "使用字符拆分"
+      }
+    },
+    "splitSeparatorDescription": "用于拆分输入项的分隔符或正则表达式。",
+    "title": "列表分组"
   }
 }

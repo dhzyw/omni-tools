@@ -52,6 +52,16 @@
   },
   "createTransparent": {
     "description": "Create a transparent version of an image by removing the chosen background color.",
+    "infoDescription": "Make selected colors in an image transparent. Choose the color to replace and adjust the similarity threshold to include nearby colors.",
+    "infoTitle": "Create Transparent PNG",
+    "inputTitle": "Input image",
+    "options": {
+      "backgroundColor": "Background color for replaced pixels",
+      "fromColor": "Replace this color",
+      "similarity": "Match this percentage of similar colors. For example, 10% white also matches light gray.",
+      "title": "Source color and similarity"
+    },
+    "resultTitle": "Transparent PNG",
     "shortDescription": "Quickly make an image transparent",
     "title": "Create transparent PNG"
   },

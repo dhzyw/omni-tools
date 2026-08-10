@@ -29,7 +29,7 @@ export default function Home() {
       justifyContent={'center'}
       width={'100%'}
     >
-      <Helmet title={'OmniTools'} />
+      <Helmet title={'大海工具箱 - 免费在线实用工具'} />
       <Hero />
       <Box my={3}>
         <UserTypeFilter

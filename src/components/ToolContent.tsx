@@ -10,6 +10,7 @@ import ToolExamples, {
 } from '@components/examples/ToolExamples';
 import { ToolComponentProps } from '@tools/defineTool';
 import { CustomSnackBarContext } from '../contexts/CustomSnackBarContext';
+import { useTranslation } from 'react-i18next';
 
 const FormikListenerComponent = <T,>({
   input,
@@ -79,6 +80,12 @@ export default function ToolContent<T extends FormikValues, I>({
   onValuesChange,
   verticalGroups
 }: ToolContentProps<T, I>) {
+  const { i18n } = useTranslation();
+  const showExamples =
+    exampleCards &&
+    exampleCards.length > 0 &&
+    !i18n.resolvedLanguage?.startsWith('zh');
+
   return (
     <Box>
       <Formik
@@ -111,7 +118,7 @@ export default function ToolContent<T extends FormikValues, I>({
                 />
               )}
 
-              {exampleCards && exampleCards.length > 0 && (
+              {showExamples && (
                 <>
                   <Separator backgroundColor="#5581b5" margin="50px" />
                   <ToolExamples
