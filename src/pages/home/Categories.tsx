@@ -75,7 +75,7 @@ export default function Categories() {
                 color={categoryAccents[index % categoryAccents.length]}
               />
             }
-            label={`${category.title} ? ${category.tools.length}`}
+            label={`${category.title} · ${category.tools.length}`}
             onClick={() => scrollToCategory(category.type)}
             sx={{
               flexShrink: 0,

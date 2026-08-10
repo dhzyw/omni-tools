@@ -28,7 +28,7 @@ export default function Home() {
         backgroundAttachment: 'fixed'
       }}
     >
-      <Helmet title="????? - ?????????????" />
+      <Helmet title="大海工具箱 - 免费、私密、丰富的在线工具" />
       <Box
         aria-hidden
         sx={{
