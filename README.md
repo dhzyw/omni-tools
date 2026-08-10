@@ -25,7 +25,7 @@
 
 大海工具箱是一款免费、开源、注重隐私的在线工具箱，提供图片、PDF、音视频、文本、列表、时间、数据转换和开发者工具。无需安装软件，打开浏览器即可使用。
 
-在线体验：[https://dahai-tools.vercel.app/](https://dahai-tools.vercel.app/)
+在线体验：[https://tool.dhzyw.com/](https://tool.dhzyw.com/)
 
 所有文件均在浏览器本地处理，不会上传到服务器，兼顾使用效率与数据隐私。本项目基于开源项目 [OmniTools](https://github.com/iib0011/omni-tools) 构建，并进行了中文本地化与首页体验优化。
 
