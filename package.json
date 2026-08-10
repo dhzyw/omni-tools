@@ -3,6 +3,7 @@
   "description": "This project offers a variety of online tools to help with everyday tasks, \nall available for free and open for community contributions",
   "version": "0.6.0",
   "private": true,
+  "packageManager": "pnpm@11.16.0",
   "author": {
     "name": "Ibrahima Gaye Coulibaly",
     "email": "ibracool99@gmail.com",
@@ -22,9 +23,7 @@
     "script:create:tool": "node scripts/create-tool.mjs",
     "lint": "eslint src --max-warnings=0 --fix",
     "typecheck": "tsc --project tsconfig.json --noEmit",
-    "prepare": "husky install",
-    "i18n:pull": "locize download --project-id e7156a3e-66fb-4035-a0f0-cebf1c63a3ba --path ./public/locales",
-    "i18n:sync": "locize sync --project-id e7156a3e-66fb-4035-a0f0-cebf1c63a3ba --path ./public/locales --update-values true --reference-language-only false -compare-modification-time true"
+    "prepare": "husky install"
   },
   "dependencies": {
     "@emotion/react": "^11.11.4",
@@ -67,7 +66,6 @@
     "jspdf": "^3.0.3",
     "jszip": "^3.10.1",
     "lint-staged": "^15.4.3",
-    "locize": "^4.0.14",
     "lodash": "^4.17.21",
     "mime": "^4.0.6",
     "morsee": "^1.0.9",
@@ -123,8 +121,6 @@
     "eslint-plugin-tailwindcss": "^3.17.0",
     "happy-dom": "^12.10.3",
     "husky": "^9.0.11",
-    "i18next-locize-backend": "^7.0.4",
-    "locize-cli": "^10.1.1",
     "monaco-editor": "^0.53.0",
     "postcss": "^8.4.38",
     "prettier": "3.1.1",

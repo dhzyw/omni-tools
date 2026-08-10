@@ -13,9 +13,17 @@
   },
   "baseFileInput": {
     "copyFailed": "复制失败： {{error}}",
-    "dropFileHere": "放下你的 {{type}} 这里",
+    "dropFileHere": "将{{type}}拖放到这里",
     "fileCopied": "文件已复制",
-    "selectFileDescription": "单击此处选择一个 {{type}} 在您的设备上，按 Ctrl+V 使用 {{type}} 从剪贴板中，或从桌面拖放文件"
+    "inputTitle": "输入{{type}}",
+    "invalidFileType": "文件类型无效，请使用：{{types}}",
+    "selectFileDescription": "点击此处从设备选择{{type}}，按 Ctrl+V 从剪贴板粘贴，或将文件拖放到这里",
+    "types": {
+      "audio": "音频",
+      "image": "图片",
+      "pdf": "PDF",
+      "video": "视频"
+    }
   },
   "categories": {
     "audio": {
@@ -85,8 +93,8 @@
     }
   },
   "hero": {
-    "brand": "OmniTools",
-    "description": "使用 OmniTools 提升您的工作效率，这是一款快速完成任务的终极工具包！数千个用户友好的实用程序，可直接通过浏览器编辑图像、文本、列表和数据。",
+    "brand": "大海工具箱",
+    "description": "轻量、免费、注重隐私的在线工具箱。图片、PDF、音视频、文本和数据均在浏览器本地处理，无需上传。",
     "examples": {
       "calculateNumberSum": "计算数字和",
       "changeGifSpeed": "更改 GIF 速度",
@@ -99,10 +107,10 @@
       "trimVideo": "修剪视频"
     },
     "search": {
-      "noResult": "未找到结果 请尝试调整搜索或筛选条件",
-      "placeholder": "搜索所有工具"
+      "noResult": "没有找到相关工具，请调整关键词或筛选条件。",
+      "placeholder": "搜索全部工具"
     },
-    "title": "快速完成工作"
+    "title": "快速完成各种任务，尽在"
   },
   "inputFooter": {
     "clear": "清除",
@@ -221,7 +229,9 @@
     "result": "结果"
   },
   "toolHeader": {
-    "seeExamples": "查看示例"
+    "allTools": "全部工具",
+    "seeExamples": "查看示例",
+    "useThisTool": "使用此工具"
   },
   "toolLayout": {
     "allToolsTitle": "全部 {{type}}"
@@ -259,5 +269,13 @@
   "userTypes": {
     "developers": "开发人员",
     "generalUsers": "普通用户"
+  },
+  "converters": {
+    "audioconverter": {
+      "description": "在不同音频格式之间转换文件。",
+      "longDescription": "本工具支持多种常见音频格式，可将音频文件从一种格式快速转换为另一种格式。",
+      "shortDescription": "将音频转换为多种格式",
+      "title": "音频格式转换"
+    }
   }
 }

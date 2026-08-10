@@ -323,5 +323,88 @@
       "shortDescription": "快速对字符串进行 URL 转义。",
       "title": "字符串 URL 编码器"
     }
+  },
+  "emailExtractor": {
+    "description": "从任意文本中提取全部电子邮箱地址。粘贴文本后即可立即获得整理好的邮箱列表。",
+    "options": {
+      "title": "提取选项",
+      "uniqueDesc": "结果中仅保留不重复的邮箱地址",
+      "uniqueTitle": "删除重复项"
+    },
+    "shortDescription": "从文本中提取电子邮箱地址",
+    "title": "邮箱地址提取"
+  },
+  "slugGenerator": {
+    "description": "将任意文本转换为适合网址使用的 Slug。",
+    "inputTitle": "输入文本",
+    "longDescription": "将任意文本转换为简洁、适合 SEO 的网址 Slug。工具可处理空格、特殊字符、带重音字母和多行内容，便于批量把文章标题、商品名称或页面标题转换为一致、易读的网址路径。",
+    "options": {
+      "caseDescription": "保留输入文本的原始大小写，不自动转换为小写",
+      "caseLabel": "区分大小写",
+      "title": "Slug 选项"
+    },
+    "resultTitle": "网址 Slug",
+    "shortDescription": "从文本生成适合网址使用的 Slug",
+    "title": "Slug 生成器"
+  },
+  "textCompare": {
+    "description": "比较两段文本并高亮显示新增、删除和修改的内容。",
+    "inputTitle": "输入文本",
+    "longDescription": "本工具可快速找出两个文本版本之间的差异，并高亮显示插入、删除和修改的内容，适合审阅编辑、跟踪修改或比较文档。你可以根据需要选择按单词或按字符检测差异。",
+    "options": {
+      "charLevel": "字符级",
+      "levelDesc": "选择比较的精细程度。单词级按词语标出变化，字符级则检测更细微的差异。",
+      "title": "比较设置",
+      "wordLevel": "单词级"
+    },
+    "resultTitle": "高亮差异",
+    "shortDescription": "比较两段文本并立即找出差异",
+    "title": "文本比较"
+  },
+  "urlEditor": {
+    "addParameter": "添加参数",
+    "credentialsNotSupported": "不支持包含用户名或密码的网址。",
+    "delete": "删除",
+    "deleteParamAriaLabel": "删除第 {{row}} 行参数",
+    "generatedUrl": "生成的网址",
+    "hash": "片段标识",
+    "hashPlaceholder": "section",
+    "host": "主机名",
+    "hostPlaceholder": "example.com",
+    "inputTitle": "输入网址",
+    "invalidUrl": "网址无效",
+    "key": "参数名",
+    "noParameters": "没有查询参数",
+    "paramKeyAriaLabel": "第 {{row}} 行参数名",
+    "paramValueAriaLabel": "第 {{row}} 行参数值",
+    "parseButton": "解析网址",
+    "path": "路径",
+    "pathPlaceholder": "search",
+    "protocol": "协议",
+    "queryParameters": "查询参数",
+    "toolInfo": {
+      "description": "粘贴网址并点击“解析网址”，即可查看和编辑其组成部分。",
+      "longDescription": "本工具会把网址拆分为协议、主机名、路径、片段标识和查询参数，并支持可视化编辑。修改输入网址后，再次点击“解析网址”即可刷新结果。你可以添加、删除或修改任意部分，并复制生成的网址。整个过程不会向服务器发送请求。",
+      "shortDescription": "查看并编辑网址组成部分和查询参数",
+      "title": "网址编辑器"
+    },
+    "urlDetails": "网址详情",
+    "value": "参数值"
+  },
+  "bcrypt": {
+    "title": "Bcrypt 哈希",
+    "inputTitle": "输入字符串",
+    "resultTitle": "哈希结果",
+    "shortDescription": "使用 Bcrypt 对字符串进行哈希处理",
+    "description": "使用 Bcrypt 算法安全地对字符串进行哈希处理。",
+    "options": {
+      "title": "选项",
+      "saltTitle": "盐轮数",
+      "saltDesc": "设置哈希处理使用的盐轮数。"
+    },
+    "toolInfo": {
+      "title": "什么是 Bcrypt？",
+      "longDescription": "Bcrypt 是一种用于安全哈希密码和其他敏感字符串的算法。盐轮数决定哈希计算所需的成本。"
+    }
   }
 }

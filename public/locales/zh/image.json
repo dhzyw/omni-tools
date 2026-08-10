@@ -2,7 +2,22 @@
   "changeColors": {
     "description": "快速准确地将图像中的选定颜色替换为新颜色。",
     "shortDescription": "快速交换图像中的颜色",
-    "title": "改变图像的颜色"
+    "title": "改变图像的颜色",
+    "fromColor": {
+      "colorOption": "替换指定颜色",
+      "selectorDescription": "要替换的原颜色",
+      "similarityDescription": "匹配与原颜色相似的颜色比例。例如，白色相似度设为 10% 时，会同时匹配白色和少量浅灰色。",
+      "title": "原颜色",
+      "transparentOption": "替换透明像素"
+    },
+    "inputTitle": "输入图片",
+    "resultTitle": "处理结果",
+    "toColor": {
+      "colorOption": "替换为指定颜色",
+      "selectorDescription": "替换后的目标颜色",
+      "title": "目标颜色",
+      "transparentOption": "替换为透明"
+    }
   },
   "changeOpacity": {
     "description": "轻松调整图片透明度。只需上传图片，使用滑块在 0（完全透明）和 1（完全不透明）之间设置所需的不透明度，然后下载修改后的图片即可。",
@@ -21,7 +36,9 @@
     "qualityDescription": "图像质量百分比（越低表示文件大小越小）",
     "resultTitle": "压缩图像",
     "shortDescription": "压缩图像以减小文件大小，同时保持合理的质量。",
-    "title": "压缩图像"
+    "title": "压缩图像",
+    "compressing": "正在压缩图片……",
+    "someFailedToCompress": "部分图片压缩失败，已自动跳过。"
   },
   "compressPng": {
     "description": "这是一个压缩 PNG 图片的程序。只要您将 PNG 图片粘贴到输入区域，程序就会对其进行压缩，并在输出区域显示结果。在选项中，您可以调整压缩级别，以及查看新旧图片文件的大小。",
@@ -35,6 +52,16 @@
   },
   "createTransparent": {
     "description": "通过移除所选颜色，使图像背景变为透明。",
+    "infoDescription": "将图片中的指定颜色设为透明。你可以选择要替换的颜色，并调整相似度阈值来包含相近颜色。",
+    "infoTitle": "创建透明 PNG",
+    "inputTitle": "输入图片",
+    "options": {
+      "backgroundColor": "替换区域的背景颜色",
+      "fromColor": "要替换的颜色",
+      "similarity": "匹配与所选颜色相近的百分比。例如，白色设为 10% 时也会匹配浅灰色。",
+      "title": "源颜色与相似度"
+    },
+    "resultTitle": "透明 PNG",
     "shortDescription": "快速使图像透明",
     "title": "创建透明 PNG"
   },
@@ -58,7 +85,152 @@
   "qrCode": {
     "description": "为不同数据类型生成二维码：URL、文本、电子邮件、电话、短信、WiFi、vCard 等。",
     "shortDescription": "为各种数据格式创建定制的二维码。",
-    "title": "二维码生成器"
+    "title": "二维码生成器",
+    "groups": {
+      "details": {
+        "email": {
+          "address": {
+            "description": "电子邮箱地址",
+            "placeholder": "example@example.com"
+          },
+          "body": {
+            "description": "邮件正文（可选）",
+            "placeholder": "邮件正文"
+          },
+          "subject": {
+            "description": "邮件主题（可选）",
+            "placeholder": "邮件主题"
+          }
+        },
+        "phone": {
+          "description": "电话号码",
+          "placeholder": "+8613800000000"
+        },
+        "sms": {
+          "message": {
+            "description": "短信内容（可选）",
+            "placeholder": "在这里输入短信内容"
+          },
+          "number": {
+            "description": "电话号码",
+            "placeholder": "+8613800000000"
+          }
+        },
+        "text": {
+          "description": "输入文本",
+          "placeholder": "在这里输入文本"
+        },
+        "title": "{{type}}详情",
+        "url": {
+          "description": "输入网址",
+          "placeholder": "https://example.com"
+        },
+        "vcard": {
+          "address": {
+            "description": "地址",
+            "placeholder": "城市、街道和门牌号"
+          },
+          "company": {
+            "description": "公司（可选）",
+            "placeholder": "公司名称"
+          },
+          "email": {
+            "description": "电子邮箱",
+            "placeholder": "zhangsan@example.com"
+          },
+          "name": {
+            "description": "姓名",
+            "placeholder": "张三"
+          },
+          "phone": {
+            "description": "电话",
+            "placeholder": "+8613800000000"
+          },
+          "title": {
+            "description": "职位（可选）",
+            "placeholder": "软件开发工程师"
+          },
+          "website": {
+            "description": "网站（可选）",
+            "placeholder": "https://example.com"
+          }
+        },
+        "wifi": {
+          "encryption": {
+            "label": "加密类型",
+            "options": {
+              "none": "无",
+              "wep": "WEP",
+              "wpa": "WPA"
+            }
+          },
+          "password": {
+            "description": "密码",
+            "placeholder": "WiFi 密码"
+          },
+          "ssid": {
+            "description": "网络名称（SSID）",
+            "placeholder": "WiFi 名称"
+          }
+        }
+      },
+      "settings": {
+        "bgColor": "背景颜色",
+        "correctionLevel": {
+          "helperText": "级别越高，二维码容错能力越强，但可编码的数据越少",
+          "label": "纠错级别",
+          "options": {
+            "h": "H（约 30%）",
+            "l": "L（约 7%）",
+            "m": "M（约 15%）",
+            "q": "Q（约 25%）"
+          }
+        },
+        "fgColor": "前景颜色",
+        "size": {
+          "description": "尺寸（像素，100–1000）"
+        },
+        "title": "二维码设置"
+      },
+      "type": {
+        "label": "选择二维码类型",
+        "options": {
+          "email": "电子邮件",
+          "phone": "电话",
+          "sms": "短信",
+          "text": "文本",
+          "url": "网址",
+          "vcard": "vCard 联系人",
+          "wifi": "WiFi"
+        },
+        "title": "二维码类型"
+      }
+    },
+    "longDescription": "为网址、文本、电子邮件、电话、短信、WiFi 和 vCard 联系人等多种数据生成二维码。可自定义尺寸和颜色，创建符合需求的二维码。",
+    "options": {
+      "address": "地址",
+      "company": "公司（可选）",
+      "email": "电子邮箱",
+      "emailBody": "邮件正文（可选）",
+      "emailSubject": "邮件主题（可选）",
+      "encryptionType": "加密类型",
+      "fullName": "姓名",
+      "job": "职位（可选）",
+      "message": "短信内容（可选）",
+      "name": "名称",
+      "password": "密码",
+      "phone": "电话号码",
+      "qrType": "选择二维码类型",
+      "size": "尺寸（像素，100–1000）",
+      "ssid": "网络名称（SSID）",
+      "text": "输入文本",
+      "url": "输入网址",
+      "website": "网站（可选）"
+    },
+    "result": {
+      "title": "生成的二维码"
+    },
+    "resultOutput": "生成的二维码"
   },
   "removeBackground": {
     "description": "自动移除图像背景，并保留主体为透明背景。",
@@ -95,6 +267,88 @@
   "rotate": {
     "description": "按指定角度旋转图像。",
     "shortDescription": "轻松旋转图像。",
-    "title": "旋转图像"
+    "title": "旋转图像",
+    "inputTitle": "输入图片",
+    "options": {
+      "angle": "角度",
+      "customDesc": "输入自定义旋转角度。",
+      "customTitle": "自定义角度",
+      "method": "旋转方式",
+      "presetDesc": "选择预设角度旋转图片。",
+      "presetTitle": "预设角度"
+    },
+    "resultTitle": "旋转后的图片"
+  },
+  "split": {
+    "description": "按照所选纸张格式和留白，将地图或大图拆分成多页。通过设置原图每个方格对应的像素数和方格数量，可以正确缩放图片。",
+    "inputTitle": "输入图片",
+    "loadingText": "正在处理，请稍候……",
+    "pageParameters": {
+      "padding": {
+        "description": "每页地图四周的留白（使用所选单位）",
+        "label": "留白"
+      },
+      "selectPageFormat": "选择页面格式",
+      "title": "页面参数"
+    },
+    "resultTitle": "拆分后的 PDF",
+    "scaleParameters": {
+      "pxPerSquareQuantity": {
+        "description": "原图横向或纵向指定数量的方格所对应的像素数",
+        "label": "指定方格对应的像素数"
+      },
+      "squareQuantity": {
+        "description": "用于缩放的横向或纵向游戏方格数量",
+        "label": "方格数量"
+      },
+      "title": "缩放参数",
+      "unitsPerOneSquare": {
+        "description": "一个方格在所选单位下的实际尺寸",
+        "label": "每格尺寸"
+      }
+    },
+    "shortDescription": "将大图拆分成多页 PDF",
+    "title": "图片分页",
+    "units": {
+      "options": {
+        "in": "英寸（in）",
+        "mm": "毫米（mm）",
+        "pt": "磅（pt）"
+      },
+      "select": "选择测量单位",
+      "title": "单位"
+    }
+  },
+  "watermark": {
+    "description": "使用文件名或自定义文字为一张或多张图片添加文字水印。",
+    "failedToProcess": "一张或多张图片添加水印失败，请重试。",
+    "inputTitle": "输入图片",
+    "options": {
+      "color": "水印颜色。",
+      "customStringWatermarkDesc": "为所有图片使用相同的自定义文字。",
+      "customStringWatermarkTitle": "使用自定义水印",
+      "filenameWatermarkDesc": "使用每张图片的文件名作为水印。",
+      "filenameWatermarkTitle": "使用文件名",
+      "fontSize": "字体大小。",
+      "opacity": "水印透明度。",
+      "position": {
+        "bottomLeft": "左下角",
+        "bottomRight": "右下角",
+        "center": "居中",
+        "topLeft": "左上角",
+        "topRight": "右上角"
+      },
+      "positionTitle": "位置",
+      "styleTitle": "样式",
+      "watermark": "水印文字。",
+      "watermarkTitle": "水印来源"
+    },
+    "outputTitle": "添加水印后的图片",
+    "shortDescription": "为图片添加文字水印",
+    "title": "图片水印",
+    "toolInfo": {
+      "longDescription": "图片水印工具可以为一张或多张图片添加可自定义的文字水印。你可以自动使用图片文件名，也可以为所有图片应用相同文字。水印可用于保护作品、标识所有权、展示品牌或整理图片，并可自定义字号、透明度、颜色和位置，同时尽量保留原始画质。",
+      "title": "什么是图片水印？"
+    }
   }
 }

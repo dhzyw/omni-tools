@@ -150,5 +150,72 @@
     "zeroPaddingDescription": "使所有时间部分始终为两位数宽度。",
     "zeroPrintDescription": "将删除的部分显示为零值“00”。",
     "zeroPrintTruncatedParts": "零打印截断部件"
+  },
+  "convertDateToUnix": {
+    "description": "将易读的日期和时间转换为 Unix 时间戳。",
+    "options": "选项",
+    "outputOptions": "输出选项",
+    "shortDescription": "将日期转换为 Unix 时间戳",
+    "title": "日期转 Unix 时间戳",
+    "toolInfo": {
+      "description": "本工具可将易读的日期格式（例如 YYYY-MM-DD HH:MM:SS）转换为 Unix 时间戳。可以在输入中指定 UTC 偏移量（例如 YYYY-MM-DD HH:MM:SS +XX:XX），也可以使用本地时区。如果两者均未设置，则按 +00:00 时区处理。",
+      "title": "日期转 Unix 时间戳"
+    },
+    "useLocalTime": "使用本地时间",
+    "useLocalTimeDescription": "按照浏览器所在时区处理输入的日期和时间，其他时区设置将被忽略。"
+  },
+  "dateWeekdayCalculator": {
+    "dateSelection": "日期",
+    "dayDescription": "日",
+    "description": "查找指定年份范围内，某月某日落在指定星期几的所有年份。",
+    "endYearDescription": "结束年份",
+    "errors": {
+      "emptyInput": "所有字段均为必填项",
+      "fallback": "输入无效",
+      "invalidDate": "所选月份中不存在这一天",
+      "invalidDay": "日期必须在 1 到 31 之间",
+      "invalidMonth": "月份必须在 1 到 12 之间",
+      "invalidWeekday": "星期设置无效",
+      "invalidYear": "年份必须是 1 到 9999 之间的整数",
+      "invalidYearRange": "开始年份不能晚于结束年份"
+    },
+    "foundMatches_one": "找到 {{count}} 个匹配年份",
+    "foundMatches_other": "找到 {{count}} 个匹配年份",
+    "longDescription": "选择月份、日期和目标星期，再设置开始与结束年份。计算器会检查范围内的每一年，并以完整日期列出所有匹配结果。支持 2 月 29 日，非闰年会自动跳过；对于 4 月 31 日等无效日期或错误的年份范围，会显示明确提示。",
+    "monthDescription": "月",
+    "months": {
+      "1": "一月",
+      "2": "二月",
+      "3": "三月",
+      "4": "四月",
+      "5": "五月",
+      "6": "六月",
+      "7": "七月",
+      "8": "八月",
+      "9": "九月",
+      "10": "十月",
+      "11": "十一月",
+      "12": "十二月"
+    },
+    "noMatches": "所选范围内没有找到匹配年份。",
+    "resultTitle": "匹配年份",
+    "shortDescription": "查找某个日期落在指定星期几的年份",
+    "startYearDescription": "开始年份",
+    "title": "日期与星期计算器",
+    "toolInfo": {
+      "title": "什么是{{title}}？"
+    },
+    "weekdayDescription": "目标星期",
+    "weekdaySelection": "星期",
+    "weekdays": {
+      "friday": "星期五",
+      "monday": "星期一",
+      "saturday": "星期六",
+      "sunday": "星期日",
+      "thursday": "星期四",
+      "tuesday": "星期二",
+      "wednesday": "星期三"
+    },
+    "yearRange": "年份范围"
   }
 }
