@@ -21,14 +21,13 @@
         <br /><br />
 </div>
 
-Welcome to OmniTools, a self-hosted web app offering a variety of online tools to simplify everyday tasks.
-Whether you are coding, manipulating images/videos, PDFs or crunching numbers, OmniTools has you covered. Please don't
-forget to
-star the repo to support us.
-Here is the [demo](https://omnitools.app) website.
+## 关于大海工具箱
 
-All files are processed entirely on the client side: nothing ever leaves your device.
-Plus, the Docker image is super lightweight at just 28MB, making it fast to deploy and easy to self-host.
+大海工具箱是一款免费、开源、注重隐私的在线工具箱，提供图片、PDF、音视频、文本、列表、时间、数据转换和开发者工具。无需安装软件，打开浏览器即可使用。
+
+在线体验：[https://dahai-tools.vercel.app/](https://dahai-tools.vercel.app/)
+
+所有文件均在浏览器本地处理，不会上传到服务器，兼顾使用效率与数据隐私。本项目基于开源项目 [OmniTools](https://github.com/iib0011/omni-tools) 构建，并进行了中文本地化与首页体验优化。
 
 ![img.png](docs-images/img.png)
 
