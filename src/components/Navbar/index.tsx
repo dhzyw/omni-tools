@@ -15,7 +15,8 @@ import {
   Select,
   MenuItem,
   FormControl,
-  Typography
+  Typography,
+  Tooltip
 } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
@@ -59,10 +60,27 @@ const Navbar: React.FC<NavbarProps> = ({
     localStorage.setItem('lang', newLanguage);
   };
 
-  const navItems: { label: string; path: string }[] = [
-    // { label: 'Features', path: '/features' }
-    // { label: 'About Us', path: '/about-us' }
+  const navItems: {
+    label: string;
+    path: string;
+    external?: boolean;
+  }[] = [
+    { label: '首页', path: '/' },
+    {
+      label: '封面生成器',
+      path: 'https://cover.dhzyw.com/',
+      external: true
+    }
   ];
+
+  const handleNavItemClick = (path: string, external?: boolean) => {
+    setDrawerOpen(false);
+    if (external) {
+      window.open(path, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    navigate(path);
+  };
 
   const languageSelector = (
     <FormControl key="language" size="small" sx={{ minWidth: 120 }}>
@@ -97,41 +115,71 @@ const Navbar: React.FC<NavbarProps> = ({
 
   const buttons: ReactNode[] = [
     languageSelector,
-    <Icon
-      key={mode}
-      onClick={onChangeMode}
-      style={{ cursor: 'pointer' }}
-      fontSize={30}
-      icon={
-        mode === 'dark'
-          ? 'ic:round-dark-mode'
-          : mode === 'light'
-            ? 'ic:round-light-mode'
-            : 'ic:round-contrast'
-      }
-    />,
-    <Icon
-      key="github"
-      onClick={() =>
-        window.open('https://github.com/dhzyw/omni-tools', '_blank')
-      }
-      style={{ cursor: 'pointer' }}
-      fontSize={30}
-      icon={'mdi:github'}
-      aria-label="GitHub 源代码"
-    />
+    <Tooltip key="resource-site" title="大海资源网">
+      <IconButton
+        component="a"
+        href="https://www.bczj.online/"
+        target="_blank"
+        rel="noopener noreferrer"
+        color="inherit"
+        aria-label="访问大海资源网"
+      >
+        <Icon icon="solar:global-bold-duotone" fontSize={29} />
+      </IconButton>
+    </Tooltip>,
+    <Tooltip key={mode} title="切换显示模式">
+      <IconButton
+        onClick={onChangeMode}
+        color="inherit"
+        aria-label="切换显示模式"
+      >
+        <Icon
+          fontSize={29}
+          icon={
+            mode === 'dark'
+              ? 'ic:round-dark-mode'
+              : mode === 'light'
+                ? 'ic:round-light-mode'
+                : 'ic:round-contrast'
+          }
+        />
+      </IconButton>
+    </Tooltip>,
+    <Tooltip key="github" title="GitHub 源代码">
+      <IconButton
+        component="a"
+        href="https://github.com/dhzyw/omni-tools"
+        target="_blank"
+        rel="noopener noreferrer"
+        color="inherit"
+        aria-label="GitHub 源代码"
+      >
+        <Icon fontSize={29} icon="mdi:github" />
+      </IconButton>
+    </Tooltip>
   ];
   const drawerList = (
     <List>
       {navItems.map((navItem) => (
         <ListItemButton
           key={navItem.path}
-          onClick={() => navigate(navItem.path)}
+          onClick={() =>
+            handleNavItemClick(navItem.path, navItem.external)
+          }
         >
           <ListItemText primary={navItem.label} />
         </ListItemButton>
       ))}
-      {buttons.map((button, index) => (
+      <ListItemButton
+        component="a"
+        href="https://www.bczj.online/"
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => setDrawerOpen(false)}
+      >
+        <ListItemText primary="大海资源网" />
+      </ListItemButton>
+      {[buttons[0], ...buttons.slice(2)].map((button, index) => (
         <ListItem key={index}>{button}</ListItem>
       ))}
     </List>
@@ -196,6 +244,7 @@ const Navbar: React.FC<NavbarProps> = ({
           <>
             <IconButton
               color="inherit"
+              aria-label="打开导航菜单"
               onClick={toggleDrawer(true)}
               sx={{
                 '&:hover': {
@@ -219,6 +268,7 @@ const Navbar: React.FC<NavbarProps> = ({
               <Button
                 key={item.label}
                 color="inherit"
+                onClick={() => handleNavItemClick(item.path, item.external)}
                 sx={{
                   '&:hover': {
                     color: theme.palette.primary.main,
@@ -227,12 +277,7 @@ const Navbar: React.FC<NavbarProps> = ({
                   }
                 }}
               >
-                <Link
-                  to={item.path}
-                  style={{ textDecoration: 'none', color: 'inherit' }}
-                >
-                  {item.label}
-                </Link>
+                {item.label}
               </Button>
             ))}
             {buttons}

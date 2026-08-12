@@ -14,6 +14,7 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from '../i18n';
 import { UserTypeFilterProvider } from 'providers/UserTypeFilterProvider';
 import ToolVisitTracker from './ToolVisitTracker';
+import Footer from './Footer';
 
 export type Mode = 'dark' | 'light' | 'system';
 
@@ -72,6 +73,7 @@ function App() {
                 <Suspense fallback={<Loading />}>
                   <AppRoutes />
                 </Suspense>
+                <Footer />
               </BrowserRouter>
             </UserTypeFilterProvider>
           </CustomSnackBarProvider>
