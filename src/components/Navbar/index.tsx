@@ -7,6 +7,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Drawer,
+  Box,
   List,
   ListItem,
   ListItemButton,
@@ -124,7 +125,17 @@ const Navbar: React.FC<NavbarProps> = ({
         color="inherit"
         aria-label="访问大海资源网"
       >
-        <Icon icon="solar:global-bold-duotone" fontSize={29} />
+        <Box
+          component="img"
+          src="/favicon-96x96.png"
+          alt=""
+          sx={{
+            width: 29,
+            height: 29,
+            display: 'block',
+            borderRadius: '7px'
+          }}
+        />
       </IconButton>
     </Tooltip>,
     <Tooltip key={mode} title="切换显示模式">
